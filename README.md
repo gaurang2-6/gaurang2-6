@@ -21,14 +21,16 @@
 
 ## `02 /` Selected work
 
-<!-- TODO: link each project name to its repo once they're public -->
+**Contribute to [Demand Forecasting](https://github.com/gaurang2-6/demand-forecasting)** · [Good first issues](https://github.com/gaurang2-6/demand-forecasting/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+Can a daily sales dataset pass validation when every store skips the same day? [Try this two-row pandas example](https://github.com/gaurang2-6/demand-forecasting/issues/2) and help improve the date checks. You can reproduce it without downloading the sales data.
 
 | | Project | What it is | Signal |
 |:--|:--|:--|--:|
-| `01` | **StressSense**<br><sub>Android · on-device ML · in progress</sub> | Stress detection that runs on the phone. A gradient-boosting teacher (93.5%) distilled into an INT8 TensorFlow Lite student that keeps 91.2% accuracy. Kotlin + Jetpack Compose. | **5.77 KB**<br><sub>model · &lt;1.8 ms/pred</sub> |
+| `01` | **[StressSense](https://github.com/gaurang2-6/streesense)**<br><sub>Android · on-device ML · in progress</sub> | Stress detection that runs on the phone. A gradient-boosting teacher (93.5%) distilled into an INT8 TensorFlow Lite student that keeps 91.2% accuracy. Kotlin + Jetpack Compose. | **5.77 KB**<br><sub>model · &lt;1.8 ms/pred</sub> |
 | `02` | **Ensemble on 70K patient records**<br><sub>Published · ACET 2025</sub> | Random Forest + MLP ensemble, taken from raw records through cleaning, training and peer review. | **94.80%**<br><sub>accuracy</sub> |
 | `03` | **Predictive automation at Fixo**<br><sub>AI/ML intern · IIT Madras · Aug–Nov 2025</sub> | Built and deployed TensorFlow / scikit-learn models for predictive analytics, taking manual work off the team. | **−75%**<br><sub>manual processing time</sub> |
-| `04` | **UPI fraud detection**<br><sub>Imbalanced learning · evaluation</sub> | 250K heavily imbalanced transactions. Careful evaluation showed the features carried weak fraud signal — and I reported that plainly instead of dressing up the numbers. | **250K**<br><sub>transactions analysed</sub> |
+| `04` | **[UPI fraud detection](https://github.com/gaurang2-6/upi-fraud-model)**<br><sub>Imbalanced learning · evaluation</sub> | 250K heavily imbalanced transactions. Careful evaluation showed the features carried weak fraud signal — and I reported that plainly instead of dressing up the numbers. | **250K**<br><sub>transactions analysed</sub> |
 
 ## `03 /` Stack
 
