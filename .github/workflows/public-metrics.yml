@@ -1,0 +1,53 @@
+name: Public project metrics
+on:
+  push:
+    branches: [audit/public-project-metrics]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify OpenSSF release
+        run: |
+          base=https://github.com/ossf/criticality_score/releases/download/v2.0.4
+          archive=criticality_score_2.0.4_linux_amd64.tar.gz
+          curl -fsSLO "$base/$archive"
+          curl -fsSLo sums "$base/criticality_score_2.0.4_checksums.txt"
+          grep -F "$archive" sums | sha256sum -c -
+          tar -xzf "$archive"
+      - name: Measure public repositories using the default scoring configuration
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          ./criticality_score -depsdev-disable -workers 2 -format csv \
+            https://github.com/gaurang2-6/gaurang2-6 \
+            https://github.com/gaurang2-6/ab-test-case-study \
+            https://github.com/gaurang2-6/upi-fraud-model \
+            https://github.com/gaurang2-6/license \
+            https://github.com/gaurang2-6/real-time-content-moderation \
+            https://github.com/gaurang2-6/SQL-reporting-tool \
+            https://github.com/gaurang2-6/retail-customer-analytics \
+            https://github.com/gaurang2-6/hr-pay-equity \
+            https://github.com/gaurang2-6/streesense \
+            https://github.com/gaurang2-6/agenticAI-PROJECT \
+            https://github.com/gaurang2-6/portfolioo \
+            https://github.com/gaurang2-6/re-insurance-scam-Agent \
+            https://github.com/gaurang2-6/widget_image \
+            https://github.com/gaurang2-6/LLM-ROUTER \
+            https://github.com/gaurang2-6/creativeportfolio \
+            https://github.com/gaurang2-6/demand-forecasting \
+            https://github.com/gaurang2-6/customer-churn-mlops \
+            https://github.com/gaurang2-6/ask-your-data \
+            https://github.com/gaurang2-6/portfolio \
+            https://github.com/gaurang2-6/SPAM-DETECTION-WITH-OLD-AND-NEW-NLP \
+            https://github.com/gaurang2-6/olist-dbt-duckdb | tee results.csv
+          python - <<'PY'
+          import csv
+          rows = list(csv.DictReader(open('results.csv')))
+          for row in rows:
+              print("RESULT", row.get("repo.name"), row.get("default_score"))
+          if len(rows) != 21:
+              raise SystemExit("Incomplete results")
+          PY
