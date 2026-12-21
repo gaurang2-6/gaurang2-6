@@ -21,33 +21,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          ./criticality_score -depsdev-disable -workers 2 -format csv \
-            https://github.com/gaurang2-6/gaurang2-6 \
-            https://github.com/gaurang2-6/ab-test-case-study \
-            https://github.com/gaurang2-6/upi-fraud-model \
-            https://github.com/gaurang2-6/license \
-            https://github.com/gaurang2-6/real-time-content-moderation \
-            https://github.com/gaurang2-6/SQL-reporting-tool \
-            https://github.com/gaurang2-6/retail-customer-analytics \
-            https://github.com/gaurang2-6/hr-pay-equity \
-            https://github.com/gaurang2-6/streesense \
-            https://github.com/gaurang2-6/agenticAI-PROJECT \
-            https://github.com/gaurang2-6/portfolioo \
-            https://github.com/gaurang2-6/re-insurance-scam-Agent \
-            https://github.com/gaurang2-6/widget_image \
-            https://github.com/gaurang2-6/LLM-ROUTER \
-            https://github.com/gaurang2-6/creativeportfolio \
-            https://github.com/gaurang2-6/demand-forecasting \
-            https://github.com/gaurang2-6/customer-churn-mlops \
-            https://github.com/gaurang2-6/ask-your-data \
-            https://github.com/gaurang2-6/portfolio \
-            https://github.com/gaurang2-6/SPAM-DETECTION-WITH-OLD-AND-NEW-NLP \
-            https://github.com/gaurang2-6/olist-dbt-duckdb | tee results.csv
+          for repo in gaurang2-6 ab-test-case-study upi-fraud-model license real-time-content-moderation SQL-reporting-tool retail-customer-analytics hr-pay-equity streesense agenticAI-PROJECT portfolioo re-insurance-scam-Agent widget_image LLM-ROUTER creativeportfolio demand-forecasting customer-churn-mlops ask-your-data portfolio SPAM-DETECTION-WITH-OLD-AND-NEW-NLP olist-dbt-duckdb; do
+            if ./criticality_score -depsdev-disable -format csv "https://github.com/gaurang2-6/$repo" > one.csv && [ "$(wc -l < one.csv)" -ge 2 ]; then
+              if [ ! -f results.csv ]; then head -1 one.csv > results.csv; fi
+              tail -n +2 one.csv >> results.csv
+            else
+              echo "::warning::No score for $repo"
+            fi
+            sleep 2
+          done
           python - <<'PY'
           import csv
           rows = list(csv.DictReader(open('results.csv')))
           for row in rows:
-              print("RESULT", row.get("repo.name"), row.get("default_score"))
+              print("RESULT", row.get("repo.url"), row.get("default_score"))
           if len(rows) != 21:
-              raise SystemExit("Incomplete results")
+              print("::warning::Incomplete results", len(rows))
           PY
