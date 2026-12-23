@@ -23,7 +23,7 @@
 
 **Contribute to [Demand Forecasting](https://github.com/gaurang2-6/demand-forecasting)** · [Good first issues](https://github.com/gaurang2-6/demand-forecasting/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-Can a daily sales dataset pass validation when every store skips the same day? [Try this two-row pandas example](https://github.com/gaurang2-6/demand-forecasting/issues/2) and help improve the date checks. You can reproduce it without downloading the sales data.
+What should a forecast model do when last year’s sales were zero? [Try the pandas feature test](https://github.com/gaurang2-6/demand-forecasting/issues/11) or [help make the charts reflect the actual results](https://github.com/gaurang2-6/demand-forecasting/issues/12). The [contribution guide](https://github.com/gaurang2-6/demand-forecasting/blob/main/CONTRIBUTING.md) explains how to get started.
 
 | | Project | What it is | Signal |
 |:--|:--|:--|--:|
